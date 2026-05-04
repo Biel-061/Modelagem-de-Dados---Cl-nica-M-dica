@@ -1,0 +1,410 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.mer-wrap {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 12px;
+}
+
+.entities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.entity-card {
+  border: 0.5px solid var(--color-border-primary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.entity-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+.entity-header {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-background-secondary);
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.entity-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-blue   { background: #378ADD; }
+.dot-teal   { background: #1D9E75; }
+.dot-coral  { background: #D85A30; }
+.dot-purple { background: #7F77DD; }
+
+.entity-attrs {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.attr-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.badge-pk { background: #E6F1FB; color: #0C447C; }
+.badge-fk { background: #FAEEDA; color: #633806; }
+
+.rels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rel-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 140px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+  background: var(--color-background-secondary);
+  font-size: 12px;
+}
+
+.rel-entity {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--color-text-primary);
+}
+.rel-entity.right { text-align: right; }
+
+.rel-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.rel-line {
+  width: 100%;
+  height: 1px;
+  background: var(--color-border-secondary);
+  position: relative;
+}
+.rel-line::before, .rel-line::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--color-border-secondary);
+}
+.rel-line::before { left: 0; }
+.rel-line::after  { right: 0; }
+
+.rel-card {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.rel-verb {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--border-radius-md);
+  border: 0.5px solid var(--color-border-tertiary);
+  background: var(--color-background-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+</style>
+
+<div class="mer-wrap">
+
+  <div>
+    <div class="section-label">Entidades e atributos</div>
+    <div class="entities-grid">
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-blue"></span>Especialidade</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_especialidade</div>
+          <div class="attr-row">nome</div>
+          <div class="attr-row">descricao</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-blue"></span>Medico</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_medico</div>
+          <div class="attr-row">nome</div>
+          <div class="attr-row">crm</div>
+          <div class="attr-row">telefone</div>
+          <div class="attr-row">email</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_especialidade</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-teal"></span>Paciente</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_paciente</div>
+          <div class="attr-row">nome</div>
+          <div class="attr-row">cpf</div>
+          <div class="attr-row">data_nasc</div>
+          <div class="attr-row">sexo</div>
+          <div class="attr-row">telefone</div>
+          <div class="attr-row">email</div>
+          <div class="attr-row">endereco</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-teal"></span>Convenio</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_convenio</div>
+          <div class="attr-row">nome</div>
+          <div class="attr-row">cobertura</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-coral"></span>Paciente_Convenio</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_paciente</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_convenio</div>
+          <div class="attr-row">numero_carteira</div>
+          <div class="attr-row">validade</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-coral"></span>Consulta</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_consulta</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_paciente</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_medico</div>
+          <div class="attr-row">data_consulta</div>
+          <div class="attr-row">tipo</div>
+          <div class="attr-row">status</div>
+          <div class="attr-row">queixa_principal</div>
+          <div class="attr-row">observacoes</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-purple"></span>Diagnostico</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_diagnostico</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_consulta</div>
+          <div class="attr-row">cid10</div>
+          <div class="attr-row">descricao</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-purple"></span>Medicamento</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_medicamento</div>
+          <div class="attr-row">nome</div>
+          <div class="attr-row">principio_ativo</div>
+          <div class="attr-row">fabricante</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-purple"></span>Prescricao</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_prescricao</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_consulta</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_medicamento</div>
+          <div class="attr-row">dosagem</div>
+          <div class="attr-row">frequencia</div>
+          <div class="attr-row">duracao_dias</div>
+        </div>
+      </div>
+
+      <div class="entity-card">
+        <div class="entity-header"><span class="entity-dot dot-purple"></span>Exame</div>
+        <div class="entity-attrs">
+          <div class="attr-row"><span class="badge badge-pk">PK</span> id_exame</div>
+          <div class="attr-row"><span class="badge badge-fk">FK</span> id_consulta</div>
+          <div class="attr-row">tipo</div>
+          <div class="attr-row">solicitado_em</div>
+          <div class="attr-row">resultado</div>
+          <div class="attr-row">status</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label">Relacionamentos</div>
+    <div class="rels-list">
+
+      <div class="rel-row">
+        <div class="rel-entity">Especialidade</div>
+        <div class="rel-center">
+          <div class="rel-verb">possui</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Medico</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Medico</div>
+        <div class="rel-center">
+          <div class="rel-verb">realiza</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Consulta</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Paciente</div>
+        <div class="rel-center">
+          <div class="rel-verb">agenda</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Consulta</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Paciente</div>
+        <div class="rel-center">
+          <div class="rel-verb">possui (via tabela associativa)</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">N</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Convenio</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Consulta</div>
+        <div class="rel-center">
+          <div class="rel-verb">gera</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">0..1</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Diagnostico</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Consulta</div>
+        <div class="rel-center">
+          <div class="rel-verb">inclui</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Prescricao</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Consulta</div>
+        <div class="rel-center">
+          <div class="rel-verb">solicita</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Exame</div>
+      </div>
+
+      <div class="rel-row">
+        <div class="rel-entity">Medicamento</div>
+        <div class="rel-center">
+          <div class="rel-verb">compõe</div>
+          <div class="rel-line"></div>
+          <div style="display:flex;gap:8px;margin-top:3px">
+            <span class="rel-card">1</span>
+            <span class="rel-card">N</span>
+          </div>
+        </div>
+        <div class="rel-entity right">Prescricao</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="entity-dot dot-blue"></span> Cadastro profissional</div>
+    <div class="legend-item"><span class="entity-dot dot-teal"></span> Cadastro de paciente</div>
+    <div class="legend-item"><span class="entity-dot dot-coral"></span> Atendimento</div>
+    <div class="legend-item"><span class="entity-dot dot-purple"></span> Resultado / produto</div>
+    <div class="legend-item"><span class="badge badge-pk">PK</span> Chave primária</div>
+    <div class="legend-item"><span class="badge badge-fk">FK</span> Chave estrangeira</div>
+  </div>
+
+</div>
